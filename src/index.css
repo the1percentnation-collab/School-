@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Fredoka', 'Comic Neue', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Kid-friendly big tap targets */
+.kid-btn {
+  @apply rounded-3xl font-bold shadow-lg active:scale-95 transition-transform select-none;
+}
+
+.kid-btn-primary {
+  @apply kid-btn bg-gradient-to-b from-yellow-300 to-orange-400 text-orange-900 px-6 py-4 text-2xl border-4 border-orange-300;
+}
+
+.kid-btn-green {
+  @apply kid-btn bg-gradient-to-b from-green-300 to-green-500 text-green-900 px-6 py-4 text-2xl border-4 border-green-300;
+}
+
+.kid-btn-blue {
+  @apply kid-btn bg-gradient-to-b from-sky-300 to-blue-500 text-white px-6 py-4 text-2xl border-4 border-sky-200;
+}
+
+.kid-btn-pink {
+  @apply kid-btn bg-gradient-to-b from-pink-300 to-pink-500 text-white px-6 py-4 text-2xl border-4 border-pink-200;
+}
+
+.kid-btn-purple {
+  @apply kid-btn bg-gradient-to-b from-purple-300 to-purple-500 text-white px-6 py-4 text-2xl border-4 border-purple-200;
+}
+
+.kid-card {
+  @apply rounded-3xl bg-white shadow-xl border-4 border-white p-4;
+}
+
+/* Confetti dot */
+.confetti-dot {
+  position: fixed;
+  top: -20px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 50;
+}
