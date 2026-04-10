@@ -1,0 +1,122 @@
+// Simple map of common 1st-grade words to emoji / illustrations.
+const WORD_EMOJI: Record<string, string> = {
+  cat: "🐱",
+  dog: "🐶",
+  sun: "☀️",
+  moon: "🌙",
+  star: "⭐",
+  fish: "🐟",
+  bird: "🐦",
+  tree: "🌳",
+  apple: "🍎",
+  ball: "⚽",
+  cake: "🍰",
+  car: "🚗",
+  bus: "🚌",
+  hat: "🎩",
+  cup: "🥤",
+  bed: "🛏️",
+  book: "📖",
+  pen: "🖊️",
+  frog: "🐸",
+  pig: "🐷",
+  cow: "🐄",
+  duck: "🦆",
+  milk: "🥛",
+  egg: "🥚",
+  house: "🏠",
+  flower: "🌸",
+  rain: "🌧️",
+  snow: "❄️",
+  hand: "✋",
+  foot: "🦶",
+  eye: "👁️",
+  mouth: "👄",
+  heart: "❤️",
+  smile: "😊",
+  fire: "🔥",
+  ice: "🧊",
+  bee: "🐝",
+  ant: "🐜",
+  bug: "🐛",
+  leaf: "🍃",
+  rock: "🪨",
+  key: "🔑",
+  clock: "🕐",
+  shoe: "👟",
+  sock: "🧦",
+  shirt: "👕",
+  boy: "👦",
+  girl: "👧",
+  mom: "👩",
+  dad: "👨",
+  baby: "👶",
+  friend: "🤝",
+  play: "🎮",
+  run: "🏃",
+  jump: "🤸",
+  swim: "🏊",
+  sing: "🎤",
+  love: "💖",
+  school: "🏫",
+  happy: "😄",
+  sad: "😢",
+  big: "🐘",
+  small: "🐜",
+  up: "⬆️",
+  down: "⬇️",
+  go: "🟢",
+  stop: "🛑",
+  red: "🟥",
+  blue: "🟦",
+  green: "🟩",
+  yellow: "🟨",
+  one: "1️⃣",
+  two: "2️⃣",
+  three: "3️⃣",
+};
+
+export function emojiForWord(word: string): string {
+  const w = word.toLowerCase();
+  if (WORD_EMOJI[w]) return WORD_EMOJI[w];
+  // fallback: sparkles
+  return "✨";
+}
+
+// Sample starter sentences for common words
+const SENTENCES: Record<string, string> = {
+  cat: "The cat is soft and furry.",
+  dog: "My dog loves to play fetch.",
+  sun: "The sun is bright and warm.",
+  moon: "The moon shines at night.",
+  star: "I see a star in the sky.",
+  fish: "A fish swims in the water.",
+  bird: "The bird sings a happy song.",
+  tree: "A big tree grows in the yard.",
+  apple: "I ate a red apple for lunch.",
+  ball: "Please throw me the ball.",
+  cake: "We ate cake on my birthday.",
+  car: "Dad drives a blue car.",
+  hat: "She wears a silly hat.",
+  book: "I love to read my book.",
+  frog: "The frog hops on a lily pad.",
+  house: "Our house is painted yellow.",
+  flower: "Pick a pretty flower for mom.",
+  rain: "It might rain today.",
+  snow: "We build a snowman in the snow.",
+  friend: "My friend is very kind.",
+  school: "I go to school every day.",
+  happy: "I am so happy today!",
+};
+
+export function sentenceForWord(word: string): string {
+  const w = word.toLowerCase();
+  if (SENTENCES[w]) return SENTENCES[w];
+  // Build a generic sentence
+  const starters = [
+    `I can say the word "${word}".`,
+    `Look, I can spell "${word}"!`,
+    `The word "${word}" is fun to read.`,
+  ];
+  return starters[word.length % starters.length];
+}
