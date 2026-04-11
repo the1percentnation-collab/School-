@@ -77,11 +77,15 @@ export default function PracticeMode() {
               No words yet!
             </h2>
             <p className="mt-2 text-purple-600">
-              Ask a grown-up to add this week's spelling list.
+              Ask a grown-up to add this week's spelling list — they can snap
+              a photo of your worksheet in Parent Mode.
             </p>
-            <div className="mt-4">
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
               <BigButton color="purple" onClick={() => setView("home")}>
-                Back home
+                🏠 Back home
+              </BigButton>
+              <BigButton color="pink" onClick={() => setView("parent-login")}>
+                👪 Parent Mode
               </BigButton>
             </div>
           </div>

@@ -308,6 +308,22 @@ export const useStore = create<StoreState>()(
           points: s.points + bonus,
           lifetimePoints: s.lifetimePoints + bonus,
         }));
+        // Badges
+        if (pct >= 1) {
+          get().awardBadge({
+            id: "perfect-score",
+            name: "Perfect Score!",
+            emoji: "💯",
+            description: "Got 100% on a spelling test!",
+          });
+        } else if (pct >= 0.9) {
+          get().awardBadge({
+            id: "great-test",
+            name: "Test Star",
+            emoji: "🥇",
+            description: "Scored 90% or higher on a test",
+          });
+        }
         return bonus;
       },
 

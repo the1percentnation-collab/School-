@@ -62,6 +62,26 @@ export default function ParentDashboard() {
           )}
         </div>
 
+        {/* Prominent "Add this week's list from a photo" hero */}
+        <button
+          onClick={() => setView("parent-upload")}
+          className="card-kid mt-4 flex w-full items-center gap-4 text-left transition hover:scale-[1.01]"
+        >
+          <div className="text-5xl">📷</div>
+          <div className="flex-1">
+            <div className="text-xl font-extrabold text-candy-purple">
+              Add this week's spelling list
+            </div>
+            <div className="text-sm text-purple-700">
+              Snap a photo of the worksheet — we'll read the words for you,
+              you review, save, and it's live in the Practice tab instantly.
+            </div>
+          </div>
+          <div className="btn-kid bg-candy-pink !py-3 !px-4 !text-base">
+            Upload →
+          </div>
+        </button>
+
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
           <BigButton color="pink" icon="📷" onClick={() => setView("parent-upload")}>
             Add List
