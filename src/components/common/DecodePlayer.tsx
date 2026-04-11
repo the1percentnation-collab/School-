@@ -9,7 +9,7 @@ interface Props {
   onDone?: () => void;
 }
 
-type Phase = "idle" | "slow" | "blend" | "full" | "done";
+type Phase = "idle" | "slow" | "cumulative" | "full" | "done";
 
 // Rainbow of chunk colors so each phoneme is visually distinct.
 const CHUNK_GRADIENTS = [
@@ -24,70 +24,91 @@ const CHUNK_GRADIENTS = [
 
 /**
  * Kid-friendly phonics decoder.
- * Plays a word in three phases so the child learns how sounds blend:
- *   1. SLOW — each phoneme spoken slowly, one at a time, visually highlighted
- *   2. BLEND — each phoneme spoken a little faster, back-to-back
- *   3. FULL  — the whole word said at natural speed
+ * Plays a word in three teaching phases:
+ *
+ *   1. SLOW — each phoneme spoken v e r y slowly, held for emphasis,
+ *             with a long pause after. The active tile lights up
+ *             in its rainbow color with an ⬆ pointer underneath.
+ *   2. CUMULATIVE BLEND — progressively adds one phoneme at a time:
+ *             "f" → "fr" → "fro" → "frog", with ALL tiles up to
+ *             that point lit. This models how individual sounds
+ *             glue together into a word — the core skill for
+ *             reading consonant blends (bl, cr, st, fr, tr…).
+ *   3. FULL — the whole word at a slightly slower-than-natural
+ *             speed, all tiles glowing together.
  */
 export default function DecodePlayer({ word, autoPlay = false, onDone }: Props) {
   const chunks = phonemize(word);
-  const [active, setActive] = useState<number | null>(null);
+  const [active, setActive] = useState<Set<number>>(new Set());
   const [phase, setPhase] = useState<Phase>("idle");
   const [playing, setPlaying] = useState(false);
   const abortRef = useRef(false);
 
   const wait = (ms: number) =>
-    new Promise<void>((resolve) => {
-      const id = window.setTimeout(() => resolve(), ms);
-      // store so we can clear on unmount via abortRef
-      return () => window.clearTimeout(id);
-    });
+    new Promise<void>((resolve) => window.setTimeout(resolve, ms));
 
   const play = async () => {
     if (playing) return;
     setPlaying(true);
     abortRef.current = false;
 
-    // Phase 1: slow, sound-by-sound
+    // ---------------------------------------------------------
+    // PHASE 1 — SLOW: each sound alone, elongated, emphasized.
+    // ---------------------------------------------------------
     setPhase("slow");
     for (let i = 0; i < chunks.length; i++) {
-      if (abortRef.current) break;
-      setActive(i);
-      await speak(chunks[i], { rate: 0.6, pitch: 1.15 });
-      if (abortRef.current) break;
-      await wait(220);
+      if (abortRef.current) return cleanup();
+      setActive(new Set([i]));
+      // Rate 0.5 = very slow, gives kids time to hear the sound shape.
+      // Pitch 1.15 = warm + slightly bright so it "pops" as emphasis.
+      await speak(chunks[i], { rate: 0.5, pitch: 1.15 });
+      if (abortRef.current) return cleanup();
+      // Longer pause so she can internalize the sound before the next.
+      await wait(500);
     }
     if (abortRef.current) return cleanup();
 
-    await wait(400);
+    await wait(450);
 
-    // Phase 2: blended, faster, back-to-back
-    setPhase("blend");
+    // ---------------------------------------------------------
+    // PHASE 2 — CUMULATIVE BLEND: f → fr → fro → frog
+    // Each step speaks the growing prefix of the word and highlights
+    // every tile that has been "added" so far. This is the phonics
+    // trick for teaching blends: show that f + r = "fr", that
+    // fr + o = "fro", and so on.
+    // ---------------------------------------------------------
+    setPhase("cumulative");
+    let built = "";
     for (let i = 0; i < chunks.length; i++) {
-      if (abortRef.current) break;
-      setActive(i);
-      await speak(chunks[i], { rate: 1.1, pitch: 1.2 });
-      if (abortRef.current) break;
-      await wait(80);
+      if (abortRef.current) return cleanup();
+      built += chunks[i];
+      setActive(new Set(Array.from({ length: i + 1 }, (_, n) => n)));
+      // Each partial is spoken smoothly, but still slower than natural
+      // so the blend is audible (rate 0.8).
+      await speak(built, { rate: 0.8, pitch: 1.1 });
+      if (abortRef.current) return cleanup();
+      await wait(260);
     }
     if (abortRef.current) return cleanup();
 
-    await wait(300);
+    await wait(350);
 
-    // Phase 3: full word at natural speed, all chunks glowing
+    // ---------------------------------------------------------
+    // PHASE 3 — FULL WORD at a slower-than-natural speed for clarity.
+    // ---------------------------------------------------------
     setPhase("full");
-    setActive(-1);
-    await speak(word, { rate: 0.95, pitch: 1.15 });
+    setActive(new Set(chunks.map((_, n) => n)));
+    await speak(word, { rate: 0.9, pitch: 1.1 });
     if (abortRef.current) return cleanup();
 
-    await wait(200);
+    await wait(250);
     setPhase("done");
     setPlaying(false);
     onDone?.();
   };
 
   const cleanup = () => {
-    setActive(null);
+    setActive(new Set());
     setPlaying(false);
     setPhase("idle");
   };
@@ -108,11 +129,10 @@ export default function DecodePlayer({ word, autoPlay = false, onDone }: Props) 
     }
     cleanup();
     if (autoPlay) {
-      // Small delay so React commits the reset first
       const t = window.setTimeout(() => {
         abortRef.current = false;
         play();
-      }, 150);
+      }, 180);
       return () => {
         window.clearTimeout(t);
         abortRef.current = true;
@@ -129,8 +149,8 @@ export default function DecodePlayer({ word, autoPlay = false, onDone }: Props) 
 
   const phaseLabel: Record<Phase, string> = {
     idle: "Tap play to hear each sound!",
-    slow: "🐢 Say each sound slowly…",
-    blend: "🌊 Now blend them together…",
+    slow: "🐢 Say each sound s l o w l y…",
+    cumulative: "🌊 Now blend them together!",
     full: "✨ Say the whole word!",
     done: "🎉 Great decoding!",
   };
@@ -153,7 +173,8 @@ export default function DecodePlayer({ word, autoPlay = false, onDone }: Props) 
       {/* Chunk tiles */}
       <div className="mt-3 flex flex-wrap items-end justify-center gap-2 sm:gap-3">
         {chunks.map((chunk, i) => {
-          const isActive = active === i || active === -1;
+          const isActive = active.has(i);
+          const isSoloActive = phase === "slow" && active.size === 1 && isActive;
           const grad = CHUNK_GRADIENTS[i % CHUNK_GRADIENTS.length];
           return (
             <div
@@ -166,7 +187,7 @@ export default function DecodePlayer({ word, autoPlay = false, onDone }: Props) 
               aria-current={isActive ? "true" : undefined}
             >
               {chunk}
-              {isActive && active !== -1 && (
+              {isSoloActive && (
                 <span
                   aria-hidden
                   className="absolute -bottom-2 left-1/2 -translate-x-1/2 text-xl"
