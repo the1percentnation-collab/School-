@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spelling Stars — Preview Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root { font-family: "Fredoka", system-ui, sans-serif; }
+      body {
+        font-family: "Fredoka", system-ui, sans-serif;
+        background: linear-gradient(160deg, #fff6f9 0%, #eef6ff 50%, #f6ffef 100%);
+        color: #2b1d48;
+        min-height: 100vh;
+      }
+      .frame {
+        width: 360px;
+        min-height: 640px;
+        background: linear-gradient(160deg, #fff6f9 0%, #eef6ff 50%, #f6ffef 100%);
+        border-radius: 40px;
+        border: 10px solid #2b1d48;
+        box-shadow: 0 20px 60px rgba(43, 29, 72, 0.25);
+        overflow: hidden;
+        position: relative;
+      }
+      .btn-kid {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 1.5rem;
+        padding: 1rem 1.5rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: white;
+        box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+      }
+      .card-kid {
+        border-radius: 1.5rem;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(4px);
+        box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+        padding: 1.25rem;
+        border: 4px solid white;
+      }
+      .bg-pink { background-color: #ff6fb3; }
+      .bg-purple { background-color: #a064ff; }
+      .bg-yellow { background-color: #ffd84d; color: #4a148c; }
+      .bg-green { background-color: #4ddf8a; }
+      .bg-blue { background-color: #4dbcff; }
+      .bg-orange { background-color: #ff9147; }
+      .bg-red { background-color: #ff5a5a; }
+      .text-purpledeep { color: #4a148c; }
+      .text-purplesoft { color: #7e57c2; }
+      .confetti {
+        position: absolute;
+        width: 10px;
+        height: 14px;
+        border-radius: 2px;
+      }
+      @keyframes bounceSlow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+      .animate-bounce-slow { animation: bounceSlow 2s ease-in-out infinite; }
+      @keyframes wiggle { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+      .animate-wiggle { animation: wiggle 0.6s ease-in-out infinite; }
+      .rainbow span:nth-child(1) { color: #ff5a5a; }
+      .rainbow span:nth-child(2) { color: #ff9147; }
+      .rainbow span:nth-child(3) { color: #ffd84d; }
+      .rainbow span:nth-child(4) { color: #4ddf8a; }
+      .rainbow span:nth-child(5) { color: #4dbcff; }
+      .rainbow span:nth-child(6) { color: #a064ff; }
+      .rainbow span:nth-child(7) { color: #ff6fb3; }
+    </style>
+  </head>
+  <body class="p-6">
+    <header class="mx-auto max-w-6xl text-center mb-8">
+      <h1 class="text-5xl font-extrabold text-purpledeep">⭐ Spelling Stars — Preview</h1>
+      <p class="mt-2 text-lg text-purplesoft">
+        Static mockups of each screen in the real app. Same fonts, colors, and layout as the live build.
+        Open the real dev server at <code>http://localhost:5173</code> for the interactive version.
+      </p>
+    </header>
+
+    <div class="mx-auto grid max-w-7xl grid-cols-1 justify-items-center gap-10 md:grid-cols-2 lg:grid-cols-3">
+
+      <!-- HOME -->
+      <div>
+        <h2 class="text-center text-xl font-bold text-purpledeep mb-2">🏠 Home</h2>
+        <div class="frame">
+          <div class="sticky top-0 px-4 pt-4 pb-2">
+            <div class="flex items-center justify-between gap-3 rounded-full bg-white/80 px-4 py-3 shadow">
+              <span class="text-lg font-bold text-purpledeep">Spelling Stars</span>
+              <div class="flex items-center gap-2 rounded-full bg-yellow px-4 py-2 text-purpledeep shadow">
+                <span class="text-2xl">⭐</span>
+                <span class="text-xl font-bold">42</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-4">
+            <div class="card-kid mt-3 text-center">
+              <div class="text-5xl animate-bounce-slow">🌟</div>
+              <h1 class="text-3xl font-extrabold text-purple">Hi! Ready to practice?</h1>
+              <p class="mt-2 text-purplesoft">Today's list: <b>Week of April 10</b> (10 words)</p>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <button class="btn-kid bg-pink h-28 flex-col">✏️<br/>Practice</button>
+              <button class="btn-kid bg-blue h-28 flex-col">📖<br/>Read</button>
+              <button class="btn-kid bg-green h-28 flex-col">🎮<br/>Games</button>
+              <button class="btn-kid bg-yellow h-28 flex-col">⭐<br/>My Points</button>
+            </div>
+            <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+              <div class="card-kid !p-2"><div class="text-2xl">⭐</div><div class="text-xl font-extrabold text-purple">42</div></div>
+              <div class="card-kid !p-2"><div class="text-2xl">🔥</div><div class="text-xl font-extrabold text-orange">3</div></div>
+              <div class="card-kid !p-2"><div class="text-2xl">📚</div><div class="text-xl font-extrabold text-blue">10</div></div>
+            </div>
+            <div class="mt-4 text-center">
+              <button class="rounded-full bg-white/70 px-4 py-2 text-sm text-purplesoft shadow">👪 Parent Mode</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRACTICE CORRECT -->
+      <div>
+        <h2 class="text-center text-xl font-bold text-purpledeep mb-2">✏️ Practice — Correct!</h2>
+        <div class="frame">
+          <!-- confetti -->
+          <div class="confetti" style="left:12%;top:10%;background:#ff6fb3;transform:rotate(20deg)"></div>
+          <div class="confetti" style="left:28%;top:30%;background:#ffd84d;border-radius:50%"></div>
+          <div class="confetti" style="left:52%;top:18%;background:#4dbcff;transform:rotate(-30deg)"></div>
+          <div class="confetti" style="left:72%;top:40%;background:#4ddf8a;border-radius:50%"></div>
+          <div class="confetti" style="left:85%;top:20%;background:#a064ff;transform:rotate(45deg)"></div>
+          <div class="confetti" style="left:20%;top:55%;background:#ff9147;border-radius:50%"></div>
+          <div class="confetti" style="left:62%;top:70%;background:#ff5a5a;transform:rotate(15deg)"></div>
+
+          <div class="px-4 pt-4">
+            <div class="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow">
+              <div class="flex gap-2 items-center"><span class="w-10 h-10 bg-yellow rounded-full grid place-items-center text-xl">←</span><b class="text-purpledeep">Practice</b></div>
+              <div class="flex items-center gap-2 rounded-full bg-yellow px-3 py-1"><span>⭐</span><b>52</b></div>
+            </div>
+            <div class="mt-3 rounded-full bg-white/60 p-1 shadow-inner">
+              <div class="h-3 rounded-full bg-green" style="width:40%"></div>
+            </div>
+            <p class="text-center text-xs text-purplesoft">Word 4 of 10</p>
+            <div class="card-kid mt-3">
+              <div class="flex justify-center gap-2">
+                <button class="btn-kid bg-blue !py-2 !text-sm">🔊 Hear it</button>
+                <button class="btn-kid bg-orange !py-2 !text-sm">🔤 Sound out</button>
+              </div>
+              <div class="mt-4 rounded-2xl border-4 border-green bg-white px-4 py-5 text-center text-4xl font-extrabold text-green tracking-widest">cat</div>
+              <div class="mt-3 rounded-2xl bg-green p-3 text-center text-xl font-bold text-white shadow">
+                🎉 Great job! +10 points
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRACTICE WRONG (feedback) -->
+      <div>
+        <h2 class="text-center text-xl font-bold text-purpledeep mb-2">✏️ Practice — Letter feedback</h2>
+        <div class="frame">
+          <div class="px-4 pt-4">
+            <div class="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow">
+              <div class="flex gap-2 items-center"><span class="w-10 h-10 bg-yellow rounded-full grid place-items-center text-xl">←</span><b class="text-purpledeep">Practice</b></div>
+              <div class="flex items-center gap-2 rounded-full bg-yellow px-3 py-1"><span>⭐</span><b>42</b></div>
+            </div>
+            <div class="card-kid mt-4 text-center">
+              <div class="text-lg text-purplesoft">Type the word:</div>
+              <div class="mt-2 rounded-2xl border-4 border-red bg-white px-4 py-5 text-3xl font-extrabold text-purple tracking-widest">jmup</div>
+              <div class="mt-3 flex justify-center gap-1">
+                <span class="rounded-lg border-2 border-green bg-green-50 px-2 py-1 text-2xl font-bold text-green">j</span>
+                <span class="rounded-lg border-2 border-red bg-red-50 px-2 py-1 text-2xl font-bold text-red line-through">m</span>
+                <span class="rounded-lg border-2 border-red bg-red-50 px-2 py-1 text-2xl font-bold text-red line-through">u</span>
+                <span class="rounded-lg border-2 border-green bg-green-50 px-2 py-1 text-2xl font-bold text-green">p</span>
+              </div>
+              <div class="mt-3 rounded-2xl bg-orange p-3 text-lg font-bold text-white shadow">
+                Oops — let's try again!
+              </div>
+              <div class="mt-3"><button class="btn-kid bg-green">✅ Check</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- READING -->
+      <div>
+        <h2 class="text-center text-xl font-bold text-purpledeep mb-2">📖 Read the Words</h2>
+        <div class="frame">
+          <div class="px-4 pt-4">
+            <div class="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow">
+              <div class="flex gap-2 items-center"><span class="w-10 h-10 bg-yellow rounded-full grid place-items-center text-xl">←</span><b class="text-purpledeep">Read</b></div>
+              <div class="flex items-center gap-2 rounded-full bg-yellow px-3 py-1"><span>⭐</span><b>42</b></div>
+            </div>
+            <p class="mt-2 text-center text-purplesoft">Tap a word to hear it!</p>
+            <div class="mt-3 grid grid-cols-2 gap-3">
+              <div class="card-kid !p-3 text-center"><div class="text-4xl">🐱</div><div class="text-2xl font-extrabold text-purple">cat</div><div class="text-xs text-purplesoft">🔊 tap to hear</div></div>
+              <div class="card-kid !p-3 text-center"><div class="text-4xl">🐶</div><div class="text-2xl font-extrabold text-purple">dog</div><div class="text-xs text-purplesoft">🔊 tap to hear</div></div>
+              <div class="card-kid !p-3 text-center"><div class="text-4xl">☀️</div><div class="text-2xl font-extrabold text-purple">sun</div><div class="text-xs text-purplesoft">🔊 tap to hear</div></div>
+              <div class="card-kid !p-3 text-center"><div class="text-4xl">🐟</div><div class="text-2xl font-extrabold text-purple">fish</div><div class="text-xs text-purplesoft">🔊 tap to hear</div></div>
+            </div>
+            <div class="card-kid mt-3 text-center">
+              <div class="text-5xl">🐱</div>
+              <div class="text-3xl font-extrabold text-purple">cat</div>
+              <p class="mt-1 text-sm text-purplesoft">The cat is soft and furry.</p>
+              <div class="mt-2 flex flex-wrap justify-center gap-1">
+                <button class="btn-kid bg-blue !py-2 !text-xs">🔊 Say</button>
+                <button class="btn-kid bg-orange !py-2 !text-xs">🔤 Sound</button>
+                <button class="btn-kid bg-green !py-2 !text-xs">📖 Sentence</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAMES MENU -->
+      <div>
+        <h2 class="text-center text-xl font-bold text-purpledeep mb-2">🎮 Games Menu</h2>
+        <div class="frame">
+          <div class="px-4 pt-4">
+            <div class="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow">
+              <div class="flex gap-2 items-center"><span class="w-10 h-10 bg-yellow rounded-full grid place-items-center text-xl">←</span><b class="text-purpledeep">Games</b></div>
+              <div class="flex items-center gap-2 rounded-full bg-yellow px-3 py-1"><span>⭐</span><b>42</b></div>
+            </div>
+            <p class="mt-2 text-center text-purplesoft">Pick a game!</p>
+            <div class="mt-3 grid grid-cols-2 gap-3">
+              <div class="card-kid text-center !p-3"><div class="text-4xl">🔤</div><div class="font-extrabold text-purple">Missing Letter</div></div>
+              <div class="card-kid text-center !p-3"><div class="text-4xl">🔀</div><div class="font-extrabold text-purple">Word Scramble</div></div>
+              <div class="card-kid text-center !p-3"><div class="text-4xl">🎯</div><div class="font-extrabold text-purple">Match Word</div></div>
+              <div class="card-kid text-center !p-3"><div class="text-4xl">🌈</div><div class="font-extrabold text-purple">Rainbow Write</div></div>
+              <div class="card-kid text-center !p-3"><div class="text-4xl">✏️</div><div class="font-extrabold text-purple">Trace Word</div></div>
+              <div class="card-kid text-center !p-3"><div class="text-4xl">🐝</div><div class="font-extrabold text-purple">Spelling Bee</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MISSING LETTER -->
+      <div>
+        <h2 class="text-center text-xl font-bold text-purpledeep mb-2">🔤 Missing Letter</h2>
+        <div class="frame">
+          <div class="px-4 pt-4">
+            <div class="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow">
+              <div class="flex gap-2 items-center"><span class="w-10 h-10 bg-yellow rounded-full grid place-items-center text-xl">←</span><b class="text-purpledeep">Missing Letter</b></div>
+              <div class="flex items-center gap-2 rounded-full bg-yellow px-3 py-1"><span>⭐</span><b>42</b></div>
+            </div>
+            <div class="card-kid mt-4 text-center">
+              <p class="text-purplesoft">Which letter is missing?</p>
+              <button class="mt-2 rounded-full bg-blue px-3 py-1 text-white shadow text-sm">🔊 Hear the word</button>
+              <div class="mt-5 text-6xl font-extrabold tracking-[0.5rem]">
+                <span class="text-purple">c</span>
+                <span class="text-orange">_</span>
+                <span class="text-purple">t</span>
+              </div>
+              <div class="mt-6 grid grid-cols-2 gap-2">
+                <button class="btn-kid bg-pink !text-3xl">b</button>
+                <button class="btn-kid bg-pink !text-3xl">a</button>
+                <button class="btn-kid bg-pink !text-3xl">o</button>
+                <button class="btn-kid bg-pink !text-3xl">i</button>
+              </div>
+              <p class="mt-3 text-purplesoft">Score: <b>3</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORD SCRAMBLE -->
+      <div>
+        <h2 class="text-center text-xl font-bold text-purpledeep mb-2">🔀 Word Scramble</h2>
+        <div class="frame">
+          <div class="px-4 pt-4">
+            <div class="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow">
+              <div class="flex gap-2 items-center"><span class="w-10 h-10 bg-yellow rounded-full grid place-items-center text-xl">←</span><b class="text-purpledeep">Word Scramble</b></div>
+              <div class="flex items-center gap-2 rounded-full bg-yellow px-3 py-1"><span>⭐</span><b>42</b></div>
+            </div>
+            <div class="card-kid mt-4 text-center">
+              <p class="text-purplesoft">Tap the letters in order!</p>
+              <div class="mt-3 flex min-h-[70px] flex-wrap items-center justify-center gap-2 rounded-2xl border-4 border-dashed border-purple p-3">
+                <button class="rounded-xl bg-green px-4 py-2 text-3xl font-extrabold text-white shadow">j</button>
+                <button class="rounded-xl bg-green px-4 py-2 text-3xl font-extrabold text-white shadow">u</button>
+              </div>
+              <div class="mt-4 flex flex-wrap justify-center gap-2">
+                <button class="rounded-xl bg-yellow px-4 py-3 text-3xl font-extrabold text-purpledeep shadow">p</button>
+                <button class="rounded-xl bg-yellow px-4 py-3 text-3xl font-extrabold text-purpledeep shadow">m</button>
+              </div>
+              <p class="mt-4 text-purplesoft">Score: <b>2</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RAINBOW WRITE -->
+      <div>
+        <h2 class="text-center text-xl font-bold text-purpledeep mb-2">🌈 Rainbow Write</h2>
+        <div class="frame">
+          <div class="px-4 pt-4">
+            <div class="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow">
+              <div class="flex gap-2 items-center"><span class="w-10 h-10 bg-yellow rounded-full grid place-items-center text-xl">←</span><b class="text-purpledeep">Rainbow</b></div>
+              <div class="flex items-center gap-2 rounded-full bg-yellow px-3 py-1"><span>⭐</span><b>42</b></div>
+            </div>
+            <div class="card-kid mt-4 text-center">
+              <p class="text-purplesoft">Type the word — every letter a rainbow color!</p>
+              <div class="mt-2 text-xl text-purplesoft">jump</div>
+              <div class="mt-3 rounded-2xl border-4 border-purple/20 bg-white p-4">
+                <div class="rainbow flex justify-center gap-1 text-6xl font-extrabold">
+                  <span>j</span><span>u</span><span>m</span><span>p</span>
+                </div>
+              </div>
+              <input class="mt-3 w-full rounded-2xl border-4 border-purple bg-white px-4 py-3 text-center text-2xl font-bold text-purple" value="jump" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPELLING BEE -->
+      <div>
+        <h2 class="text-center text-xl font-bold text-purpledeep mb-2">🐝 Spelling Bee</h2>
+        <div class="frame">
+          <div class="px-4 pt-4">
+            <div class="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow">
+              <div class="flex gap-2 items-center"><span class="w-10 h-10 bg-yellow rounded-full grid place-items-center text-xl">←</span><b class="text-purpledeep">Spelling Bee</b></div>
+              <div class="flex items-center gap-2 rounded-full bg-yellow px-3 py-1"><span>⭐</span><b>42</b></div>
+            </div>
+            <div class="card-kid mt-4 text-center">
+              <div class="flex items-center justify-around">
+                <div>
+                  <div class="text-3xl">⏱️</div>
+                  <div class="text-2xl font-extrabold text-red">27s</div>
+                </div>
+                <div>
+                  <div class="text-3xl">⭐</div>
+                  <div class="text-2xl font-extrabold text-green">7</div>
+                </div>
+              </div>
+              <button class="mt-3 rounded-full bg-blue px-4 py-2 text-white shadow">🔊 Hear again</button>
+              <input class="mt-3 w-full rounded-2xl border-4 border-purple bg-white px-4 py-3 text-center text-2xl font-bold text-purple" placeholder="spell it!" value="tree" />
+              <div class="mt-3 flex justify-center gap-2">
+                <button class="btn-kid bg-green">✅ Go!</button>
+                <button class="btn-kid" style="background:white;color:#4a148c;border:3px solid #ddd">Skip</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REWARDS STORE -->
+      <div>
+        <h2 class="text-center text-xl font-bold text-purpledeep mb-2">⭐ My Points</h2>
+        <div class="frame">
+          <div class="px-4 pt-4">
+            <div class="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow">
+              <div class="flex gap-2 items-center"><span class="w-10 h-10 bg-yellow rounded-full grid place-items-center text-xl">←</span><b class="text-purpledeep">My Points</b></div>
+              <div class="flex items-center gap-2 rounded-full bg-yellow px-3 py-1"><span>⭐</span><b>52</b></div>
+            </div>
+            <div class="card-kid mt-3 text-center">
+              <div class="text-5xl animate-bounce-slow">⭐</div>
+              <div class="text-5xl font-extrabold text-purple">52</div>
+              <p class="text-purplesoft">points to spend</p>
+              <p class="text-xs text-purplesoft">Next: Bedtime story (75)</p>
+              <div class="mx-auto mt-1 max-w-full rounded-full bg-white/70 p-1 shadow-inner">
+                <div class="h-3 rounded-full" style="width:70%;background:linear-gradient(90deg,#ff6fb3,#a064ff)"></div>
+              </div>
+            </div>
+            <h3 class="mt-3 text-lg font-extrabold text-purple">🎁 Rewards Store</h3>
+            <div class="mt-2 space-y-2">
+              <div class="card-kid !p-2 flex items-center gap-2">
+                <div class="text-3xl">🎮</div>
+                <div class="flex-1 text-left">
+                  <div class="font-bold text-purpledeep">15 min extra play</div>
+                  <div class="text-xs text-purplesoft">50 ⭐</div>
+                </div>
+                <button class="btn-kid bg-green !py-1 !px-3 !text-sm">Get it!</button>
+              </div>
+              <div class="card-kid !p-2 flex items-center gap-2 opacity-70">
+                <div class="text-3xl">🍦</div>
+                <div class="flex-1 text-left">
+                  <div class="font-bold text-purpledeep">Ice cream treat</div>
+                  <div class="text-xs text-purplesoft">100 ⭐</div>
+                </div>
+                <button class="btn-kid !py-1 !px-3 !text-sm" style="background:#ccc;color:#666">Keep going</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARENT LOGIN -->
+      <div>
+        <h2 class="text-center text-xl font-bold text-purpledeep mb-2">🔒 Parent Login</h2>
+        <div class="frame">
+          <div class="px-4 pt-4">
+            <div class="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow">
+              <div class="flex gap-2 items-center"><span class="w-10 h-10 bg-yellow rounded-full grid place-items-center text-xl">←</span><b class="text-purpledeep">Parent Mode</b></div>
+            </div>
+            <div class="card-kid mt-6 text-center">
+              <div class="text-5xl">🔒</div>
+              <h2 class="mt-2 text-2xl font-extrabold text-purple">Parent Mode</h2>
+              <p class="mt-1 text-purplesoft">Enter the parent PIN to continue.</p>
+              <input class="mt-3 w-full rounded-2xl border-4 border-purple bg-white px-4 py-3 text-center text-3xl font-bold text-purple tracking-widest" value="••••" />
+              <div class="mt-3 flex justify-center"><button class="btn-kid bg-purple">Unlock</button></div>
+              <p class="mt-3 text-xs text-purplesoft">Default PIN: 1234</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARENT DASHBOARD -->
+      <div>
+        <h2 class="text-center text-xl font-bold text-purpledeep mb-2">📊 Parent Dashboard</h2>
+        <div class="frame">
+          <div class="px-4 pt-4">
+            <div class="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow">
+              <div class="flex gap-2 items-center"><span class="w-10 h-10 bg-yellow rounded-full grid place-items-center text-xl">←</span><b class="text-purpledeep">Parent</b></div>
+            </div>
+            <div class="card-kid mt-3">
+              <div class="grid grid-cols-4 gap-1 text-center">
+                <div class="rounded-xl bg-purple-50 p-1"><div class="text-xl">📚</div><div class="font-extrabold text-purple">10</div></div>
+                <div class="rounded-xl bg-purple-50 p-1"><div class="text-xl">⭐</div><div class="font-extrabold text-purple">52</div></div>
+                <div class="rounded-xl bg-purple-50 p-1"><div class="text-xl">🏆</div><div class="font-extrabold text-purple">120</div></div>
+                <div class="rounded-xl bg-purple-50 p-1"><div class="text-xl">🔥</div><div class="font-extrabold text-purple">3</div></div>
+              </div>
+            </div>
+            <div class="mt-3 grid grid-cols-2 gap-2">
+              <button class="btn-kid bg-pink !py-2 !text-sm">📷 Add List</button>
+              <button class="btn-kid bg-purple !py-2 !text-sm">📚 Lists</button>
+              <button class="btn-kid bg-blue !py-2 !text-sm">📈 Progress</button>
+              <button class="btn-kid bg-green !py-2 !text-sm">📝 Grades</button>
+              <button class="btn-kid bg-orange !py-2 !text-sm">🎁 Rewards</button>
+              <button class="btn-kid bg-yellow !py-2 !text-sm">🏠 Kid</button>
+            </div>
+            <div class="card-kid mt-3">
+              <h3 class="text-sm font-bold text-purple">📅 Recent sessions</h3>
+              <div class="mt-1 space-y-1 text-xs">
+                <div class="rounded-lg bg-purple-50 px-2 py-1">practice · 4/11 · 8/10 · +45</div>
+                <div class="rounded-lg bg-purple-50 px-2 py-1">bee · 4/10 · 12 words · +24</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROGRESS REPORT -->
+      <div>
+        <h2 class="text-center text-xl font-bold text-purpledeep mb-2">📈 Progress Report</h2>
+        <div class="frame">
+          <div class="px-4 pt-4">
+            <div class="flex items-center justify-between rounded-full bg-white/80 px-4 py-2 shadow">
+              <div class="flex gap-2 items-center"><span class="w-10 h-10 bg-yellow rounded-full grid place-items-center text-xl">←</span><b class="text-purpledeep">Progress</b></div>
+            </div>
+            <div class="card-kid mt-3">
+              <h2 class="text-lg font-extrabold text-purple">📈 Week of April 10</h2>
+              <div class="mt-2 grid grid-cols-3 gap-2">
+                <div class="rounded-xl bg-green-50 p-2 text-center"><div class="text-2xl">✅</div><div class="font-extrabold text-green-700">6</div><div class="text-xs">Mastered</div></div>
+                <div class="rounded-xl bg-orange-100 p-2 text-center"><div class="text-2xl">⚠️</div><div class="font-extrabold text-orange-700">2</div><div class="text-xs">Struggling</div></div>
+                <div class="rounded-xl bg-purple-50 p-2 text-center"><div class="text-2xl">📚</div><div class="font-extrabold text-purple">10</div><div class="text-xs">Total</div></div>
+              </div>
+            </div>
+            <div class="card-kid mt-3">
+              <h3 class="text-sm font-bold text-purple">🎯 Top 5 to work on</h3>
+              <ul class="mt-1 space-y-1">
+                <li class="flex justify-between rounded-lg bg-red-50 px-2 py-1 text-xs"><b class="text-red-700">jump</b><span class="text-red-800">40% · 5 tries</span></li>
+                <li class="flex justify-between rounded-lg bg-red-50 px-2 py-1 text-xs"><b class="text-red-700">fish</b><span class="text-red-800">50% · 4 tries</span></li>
+              </ul>
+            </div>
+            <div class="card-kid mt-3">
+              <h3 class="text-sm font-bold text-purple">📊 Practice last 7 days</h3>
+              <div class="mt-2 flex items-end gap-1">
+                <div class="flex flex-1 flex-col items-center"><div class="w-full rounded-t bg-purple" style="height:20px"></div><div class="text-[10px] text-purple">Mon</div></div>
+                <div class="flex flex-1 flex-col items-center"><div class="w-full rounded-t bg-purple" style="height:35px"></div><div class="text-[10px] text-purple">Tue</div></div>
+                <div class="flex flex-1 flex-col items-center"><div class="w-full rounded-t bg-purple" style="height:15px"></div><div class="text-[10px] text-purple">Wed</div></div>
+                <div class="flex flex-1 flex-col items-center"><div class="w-full rounded-t bg-purple" style="height:50px"></div><div class="text-[10px] text-purple">Thu</div></div>
+                <div class="flex flex-1 flex-col items-center"><div class="w-full rounded-t bg-purple" style="height:40px"></div><div class="text-[10px] text-purple">Fri</div></div>
+                <div class="flex flex-1 flex-col items-center"><div class="w-full rounded-t bg-purple" style="height:25px"></div><div class="text-[10px] text-purple">Sat</div></div>
+                <div class="flex flex-1 flex-col items-center"><div class="w-full rounded-t bg-purple" style="height:30px"></div><div class="text-[10px] text-purple">Sun</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="mx-auto max-w-4xl mt-12 mb-6 text-center text-sm text-purplesoft">
+      <p>
+        These are static mockups. For the fully interactive version with working sound, OCR, animations,
+        and persistence — run <code class="bg-white px-2 py-0.5 rounded">npm run dev</code> and open
+        <code class="bg-white px-2 py-0.5 rounded">http://localhost:5173</code>.
+      </p>
+    </footer>
+  </body>
+</html>
