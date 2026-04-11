@@ -20,7 +20,7 @@ export default function Home() {
   }, []);
 
   const sayHello = () => {
-    speak("Hi! Ready to practice spelling?");
+    speak("Hi! Welcome to Bree the Spelling Bee! Ready to practice?");
   };
 
   return (
@@ -32,7 +32,7 @@ export default function Home() {
             🌟
           </div>
           <h1 className="text-gradient text-3xl font-extrabold leading-tight tracking-tight xs:text-4xl sm:text-5xl">
-            Hi! Ready to practice?
+            Hi! Welcome to Bree the Spelling Bee
           </h1>
           <button
             onClick={sayHello}

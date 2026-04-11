@@ -1,7 +1,7 @@
 {
-  "name": "Spelling Stars",
-  "short_name": "Spelling",
-  "description": "A kid-friendly spelling practice dashboard with games, audio, and rewards.",
+  "name": "Bree the Spelling Bee",
+  "short_name": "Spelling Bee",
+  "description": "Bree's kid-friendly spelling practice dashboard with games, audio, and rewards.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
