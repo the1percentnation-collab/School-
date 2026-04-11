@@ -11,14 +11,14 @@ type Color =
   | "white";
 
 const COLOR_CLASSES: Record<Color, string> = {
-  pink: "bg-candy-pink hover:brightness-105",
-  purple: "bg-candy-purple hover:brightness-105",
-  yellow: "bg-candy-yellow text-purple-900 hover:brightness-105",
-  green: "bg-candy-green hover:brightness-105",
-  blue: "bg-candy-blue hover:brightness-105",
-  orange: "bg-candy-orange hover:brightness-105",
-  red: "bg-candy-red hover:brightness-105",
-  white: "bg-white text-purple-800 border-4 border-purple-200 hover:bg-purple-50",
+  pink: "bg-candy-pink",
+  purple: "bg-candy-purple",
+  yellow: "bg-candy-yellow !text-purple-900",
+  green: "bg-candy-green",
+  blue: "bg-candy-blue",
+  orange: "bg-candy-orange",
+  red: "bg-candy-red",
+  white: "bg-white !text-purple-800 border border-purple-200/70",
 };
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {

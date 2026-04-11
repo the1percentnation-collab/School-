@@ -11,7 +11,7 @@ export default function TopBar({ title, onBack, showPoints = true }: Props) {
   const streak = useStore((s) => s.streakDays);
   return (
     <header className="sticky top-0 z-40 px-2 pt-2 pb-2 sm:px-4 sm:pt-4">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full bg-white/90 px-3 py-2 shadow-kid backdrop-blur sm:gap-3 sm:px-4 sm:py-3">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border border-white/70 bg-white/70 px-3 py-2 shadow-soft-xl backdrop-blur-xl sm:gap-3 sm:px-4 sm:py-3">
         <div className="flex items-center gap-2 min-w-0">
           {onBack && (
             <button

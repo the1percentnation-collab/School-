@@ -13,32 +13,49 @@
 
 :root {
   font-family: "Fredoka", "Comic Sans MS", system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv01", "cv11";
   -webkit-tap-highlight-color: transparent;
-  /* Keep iOS from auto-enlarging text on orientation change */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+
+  /* Modern color tokens */
+  --bg-base: #fbf7ff;
+  --ink: #2b1d48;
+  --ink-soft: #5d4f7a;
+  --halo-pink: 255 111 179;
+  --halo-purple: 160 100 255;
+  --halo-blue: 77 188 255;
+  --halo-green: 77 223 138;
+  --halo-yellow: 255 216 77;
+  --halo-orange: 255 145 71;
 }
 
 html,
 body {
   margin: 0;
   padding: 0;
-  background: linear-gradient(160deg, #fff6f9 0%, #eef6ff 50%, #f6ffef 100%);
-  color: #2b1d48;
-  /* Prevent pull-to-refresh bounce on mobile */
+  color: var(--ink);
   overscroll-behavior-y: contain;
+  background-color: var(--bg-base);
+
+  /* Layered radial-gradient mesh — modern Apple/Linear-style soft background */
+  background-image:
+    radial-gradient(at 8% 10%, rgba(255, 111, 179, 0.18) 0%, transparent 45%),
+    radial-gradient(at 92% 8%, rgba(77, 188, 255, 0.18) 0%, transparent 45%),
+    radial-gradient(at 50% 0%, rgba(160, 100, 255, 0.14) 0%, transparent 50%),
+    radial-gradient(at 90% 90%, rgba(77, 223, 138, 0.16) 0%, transparent 45%),
+    radial-gradient(at 10% 95%, rgba(255, 216, 77, 0.18) 0%, transparent 45%);
+  background-attachment: fixed;
 }
 
 html,
 body,
 #root {
-  /* Dynamic viewport height handles mobile browser chrome (URL bar) collapse */
   min-height: 100vh;
   min-height: 100dvh;
 }
 
 #root {
-  /* Safe-area insets: phones with notches / home indicators */
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
   padding-left: env(safe-area-inset-left);
@@ -58,32 +75,161 @@ textarea {
   font-family: inherit;
 }
 
-/* Kid-friendly big button */
+/* -----------------------------------------------------------------
+   Buttons — modern gradient + soft layered shadow
+----------------------------------------------------------------- */
 .btn-kid {
-  @apply inline-flex items-center justify-center gap-2 rounded-3xl px-6 py-4
-         text-xl font-bold text-white shadow-kid
-         transition-transform active:translate-y-1 active:shadow-none
-         focus:outline-none focus-visible:ring-4 focus-visible:ring-yellow-300;
+  @apply relative inline-flex items-center justify-center gap-2 rounded-3xl px-6 py-4
+         text-xl font-bold text-white
+         focus:outline-none;
+  min-height: 56px;
   touch-action: manipulation;
-  min-height: 56px; /* WCAG-style 44px+ tap target, with margin */
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1.4),
+    box-shadow 180ms ease,
+    filter 180ms ease;
+  /* soft, layered shadow stack */
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 -3px 0 rgba(0, 0, 0, 0.12) inset,
+    0 6px 14px -4px rgba(43, 29, 72, 0.28),
+    0 12px 28px -8px rgba(43, 29, 72, 0.18);
+  letter-spacing: 0.01em;
+}
+
+.btn-kid:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 -3px 0 rgba(0, 0, 0, 0.12) inset,
+    0 10px 22px -6px rgba(43, 29, 72, 0.32),
+    0 18px 36px -10px rgba(43, 29, 72, 0.22);
+}
+
+.btn-kid:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.1) inset,
+    0 3px 8px -2px rgba(43, 29, 72, 0.25);
+}
+
+.btn-kid:disabled {
+  filter: grayscale(0.4) brightness(0.95);
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
 }
 
 .btn-kid-lg {
-  @apply text-2xl px-8 py-6 rounded-[2rem] shadow-kid-lg;
+  @apply text-2xl px-8 py-6 rounded-[2rem];
+  min-height: 72px;
 }
 
+/* Color variants — gradient backgrounds */
+.bg-candy-pink   { background-image: linear-gradient(160deg, #ff8fc4 0%, #ff5aa2 60%, #f23b8c 100%); }
+.bg-candy-purple { background-image: linear-gradient(160deg, #b985ff 0%, #9259ff 55%, #7434ff 100%); }
+.bg-candy-yellow { background-image: linear-gradient(160deg, #ffe98a 0%, #ffd84d 55%, #ffb914 100%); }
+.bg-candy-green  { background-image: linear-gradient(160deg, #75ec9f 0%, #3ed878 55%, #1cc05d 100%); }
+.bg-candy-blue   { background-image: linear-gradient(160deg, #74cdff 0%, #3aabf5 55%, #1c8de0 100%); }
+.bg-candy-orange { background-image: linear-gradient(160deg, #ffb37a 0%, #ff8a3a 55%, #f56c1a 100%); }
+.bg-candy-red    { background-image: linear-gradient(160deg, #ff8a8a 0%, #ff5a5a 55%, #e63838 100%); }
+
+/* Solid (non-gradient) accent text colors retained for icons / text spans */
+.text-candy-pink   { color: #f23b8c; }
+.text-candy-purple { color: #7434ff; }
+.text-candy-yellow { color: #c98a00; }
+.text-candy-green  { color: #1cc05d; }
+.text-candy-blue   { color: #1c8de0; }
+.text-candy-orange { color: #f56c1a; }
+.text-candy-red    { color: #e63838; }
+
+.border-candy-pink   { border-color: #f23b8c; }
+.border-candy-purple { border-color: #7434ff; }
+.border-candy-yellow { border-color: #ffb914; }
+.border-candy-green  { border-color: #1cc05d; }
+.border-candy-blue   { border-color: #1c8de0; }
+.border-candy-orange { border-color: #f56c1a; }
+.border-candy-red    { border-color: #e63838; }
+
+/* -----------------------------------------------------------------
+   Cards — frosted glass with subtle gradient border
+----------------------------------------------------------------- */
 .card-kid {
-  @apply rounded-3xl bg-white/90 backdrop-blur shadow-kid p-6 border-4 border-white;
+  position: relative;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(140%) blur(18px);
+  -webkit-backdrop-filter: saturate(140%) blur(18px);
+  padding: 1.5rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 1px 4px rgba(43, 29, 72, 0.05),
+    0 12px 28px -10px rgba(43, 29, 72, 0.18),
+    0 28px 60px -24px rgba(43, 29, 72, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Soft gradient ring around the card */
+.card-kid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(160, 100, 255, 0.5), rgba(255, 111, 179, 0.3) 50%, rgba(77, 188, 255, 0.4));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
 }
 
 /* High contrast focus for accessibility */
 *:focus-visible {
   outline: 3px solid #ffd84d;
   outline-offset: 2px;
-  border-radius: 12px;
+  border-radius: 14px;
 }
 
-/* Confetti piece base */
+/* -----------------------------------------------------------------
+   Inputs — bigger, softer, with focus glow
+----------------------------------------------------------------- */
+.input-kid {
+  @apply w-full rounded-3xl border-4 bg-white px-6 py-5
+         font-bold text-purple-900 placeholder-purple-300
+         text-center tracking-wider;
+  border-color: #d8c7ff;
+  font-size: 28px;
+  touch-action: manipulation;
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.9) inset,
+    0 2px 8px rgba(160, 100, 255, 0.08);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 180ms ease;
+}
+
+.input-kid:focus {
+  outline: none;
+  border-color: #9259ff;
+  box-shadow:
+    0 0 0 6px rgba(160, 100, 255, 0.18),
+    0 4px 12px rgba(160, 100, 255, 0.16);
+}
+
+input,
+textarea,
+select {
+  font-size: max(16px, 1rem);
+}
+
+/* -----------------------------------------------------------------
+   Confetti
+----------------------------------------------------------------- */
 .confetti-piece {
   position: fixed;
   top: -20px;
@@ -105,31 +251,15 @@ textarea {
   }
 }
 
-/* Input: big friendly. NOTE: font-size must stay ≥ 16px to stop iOS auto-zoom on focus. */
-.input-kid {
-  @apply w-full rounded-3xl border-4 border-purple-300 bg-white px-6 py-5
-         font-bold text-purple-900 placeholder-purple-300
-         focus:border-candy-purple focus:ring-4 focus:ring-purple-200
-         shadow-inner text-center tracking-wider;
-  font-size: 28px; /* explicit px — keeps iOS from zooming */
-  touch-action: manipulation;
-}
-
-/* Ensure all inputs are at least 16px to prevent iOS auto-zoom on focus */
-input,
-textarea,
-select {
-  font-size: max(16px, 1rem);
-}
-
-/* No text selection on buttons */
+/* -----------------------------------------------------------------
+   Touch / selection / global
+----------------------------------------------------------------- */
 button {
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
 }
 
-/* Stop iOS from showing the grey tap flash on taps */
 a,
 button,
 [role="button"],
@@ -137,13 +267,45 @@ label {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Smooth scrolling that feels native on touch */
 .scroll-touch {
   -webkit-overflow-scrolling: touch;
 }
 
 /* -----------------------------------------------------------------
-   Small-phone adjustments (≤ 380px, e.g. iPhone SE / mini)
+   Modern entry animation for cards / buttons
+----------------------------------------------------------------- */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.rise-in {
+  animation: rise-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(160, 100, 255, 0.0); }
+  50%      { box-shadow: 0 0 0 12px rgba(160, 100, 255, 0.18); }
+}
+.glow-pulse {
+  animation: glow-pulse 2.4s ease-in-out infinite;
+}
+
+/* Gradient text utility for hero headings */
+.text-gradient {
+  background: linear-gradient(120deg, #9259ff 0%, #ff5aa2 50%, #ff8a3a 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+/* -----------------------------------------------------------------
+   Small-phone adjustments (≤ 380px)
 ----------------------------------------------------------------- */
 @media (max-width: 380px) {
   .btn-kid {
@@ -151,9 +313,11 @@ label {
   }
   .btn-kid-lg {
     @apply text-xl px-5 py-4;
+    min-height: 60px;
   }
   .card-kid {
-    @apply p-4;
+    padding: 1rem;
+    border-radius: 22px;
   }
   .input-kid {
     font-size: 22px;
@@ -162,26 +326,26 @@ label {
 }
 
 /* -----------------------------------------------------------------
-   Landscape on phones (short viewport): compact the Practice layout
+   Landscape on phones (short viewport)
 ----------------------------------------------------------------- */
 @media (orientation: landscape) and (max-height: 500px) {
   .card-kid {
-    @apply p-3;
+    padding: 0.75rem;
   }
   .btn-kid-lg {
     @apply text-xl px-5 py-3;
+    min-height: 52px;
   }
   .input-kid {
     font-size: 22px;
     padding: 0.75rem 1rem;
   }
-  /* Reduce top-bar padding in landscape */
   header {
     padding-top: 0.25rem !important;
   }
 }
 
-/* Reduced motion: respect the user's OS setting */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

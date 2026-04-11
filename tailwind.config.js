@@ -29,8 +29,10 @@ export default {
         },
       },
       boxShadow: {
-        kid: "0 6px 0 rgba(0,0,0,0.15)",
-        "kid-lg": "0 10px 0 rgba(0,0,0,0.15)",
+        kid: "0 6px 14px -4px rgba(43,29,72,0.28), 0 12px 28px -8px rgba(43,29,72,0.18)",
+        "kid-lg": "0 10px 22px -6px rgba(43,29,72,0.32), 0 18px 36px -10px rgba(43,29,72,0.22)",
+        "soft-xl": "0 1px 4px rgba(43,29,72,0.06), 0 12px 28px -10px rgba(43,29,72,0.18), 0 28px 60px -24px rgba(43,29,72,0.18)",
+        glow: "0 0 0 6px rgba(160,100,255,0.18)",
       },
       keyframes: {
         pop: {
