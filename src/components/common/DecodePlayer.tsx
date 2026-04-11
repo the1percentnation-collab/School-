@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { phonemize, speak } from "../../utils/speech";
+import { phonemize, sayChunk, speak } from "../../utils/speech";
 
 interface Props {
   word: string;
@@ -9,7 +9,7 @@ interface Props {
   onDone?: () => void;
 }
 
-type Phase = "idle" | "slow" | "cumulative" | "full" | "done";
+type Phase = "idle" | "sounds" | "cumulative" | "full" | "done";
 
 // Rainbow of chunk colors so each phoneme is visually distinct.
 const CHUNK_GRADIENTS = [
@@ -24,18 +24,25 @@ const CHUNK_GRADIENTS = [
 
 /**
  * Kid-friendly phonics decoder.
- * Plays a word in three teaching phases:
+ * Plays a word in three teaching phases, using PHONETIC PRONUNCIATION
+ * (the sound of a letter, not its name) at normal speed:
  *
- *   1. SLOW — each phoneme spoken v e r y slowly, held for emphasis,
- *             with a long pause after. The active tile lights up
- *             in its rainbow color with an ⬆ pointer underneath.
+ *   1. SOUNDS — each phoneme spoken as its sound, not its name:
+ *        "cat" → "cuh" "aah" "tuh"
+ *        "fish" → "fff" "ih" "shh"
+ *        "night" → "nnn" "eye" "tuh"
+ *      The active tile lights up in its rainbow color with an ⬆
+ *      pointer underneath.
+ *
  *   2. CUMULATIVE BLEND — progressively adds one phoneme at a time:
- *             "f" → "fr" → "fro" → "frog", with ALL tiles up to
- *             that point lit. This models how individual sounds
- *             glue together into a word — the core skill for
- *             reading consonant blends (bl, cr, st, fr, tr…).
- *   3. FULL — the whole word at a slightly slower-than-natural
- *             speed, all tiles glowing together.
+ *        "cuh" → "ca" → "cat"
+ *        "fff" → "fi" → "fish"
+ *      The first partial uses the phonetic sound (so "c" isn't read
+ *      as "see"); longer partials are spelled as the actual prefix
+ *      so the TTS engine smoothly blends them. All tiles up to that
+ *      step light up at once, modeling how blends glue together.
+ *
+ *   3. FULL — the whole word at natural speed, all tiles glowing.
  */
 export default function DecodePlayer({ word, autoPlay = false, onDone }: Props) {
   const chunks = phonemize(word);
@@ -53,29 +60,27 @@ export default function DecodePlayer({ word, autoPlay = false, onDone }: Props) 
     abortRef.current = false;
 
     // ---------------------------------------------------------
-    // PHASE 1 — SLOW: each sound alone, elongated, emphasized.
+    // PHASE 1 — SOUNDS: each phoneme phonetically, not its name.
+    //   "c" → "cuh", "a" → "aah", "t" → "tuh"
+    //   "sh" → "shh", "ee" → "eee", "igh" → "eye"
+    // Normal speaking speed — we're not artificially slowing this.
     // ---------------------------------------------------------
-    setPhase("slow");
+    setPhase("sounds");
     for (let i = 0; i < chunks.length; i++) {
       if (abortRef.current) return cleanup();
       setActive(new Set([i]));
-      // Rate 0.5 = very slow, gives kids time to hear the sound shape.
-      // Pitch 1.15 = warm + slightly bright so it "pops" as emphasis.
-      await speak(chunks[i], { rate: 0.5, pitch: 1.15 });
+      await speak(sayChunk(chunks[i]), { rate: 0.9, pitch: 1.12 });
       if (abortRef.current) return cleanup();
-      // Longer pause so she can internalize the sound before the next.
-      await wait(500);
+      await wait(280);
     }
     if (abortRef.current) return cleanup();
 
-    await wait(450);
+    await wait(350);
 
     // ---------------------------------------------------------
-    // PHASE 2 — CUMULATIVE BLEND: f → fr → fro → frog
-    // Each step speaks the growing prefix of the word and highlights
-    // every tile that has been "added" so far. This is the phonics
-    // trick for teaching blends: show that f + r = "fr", that
-    // fr + o = "fro", and so on.
+    // PHASE 2 — CUMULATIVE BLEND
+    // Step 1:  "cuh"         (phonetic — TTS would say "see" otherwise)
+    // Step 2+: "ca", "cat"   (spelled prefix — TTS blends them naturally)
     // ---------------------------------------------------------
     setPhase("cumulative");
     let built = "";
@@ -83,22 +88,24 @@ export default function DecodePlayer({ word, autoPlay = false, onDone }: Props) 
       if (abortRef.current) return cleanup();
       built += chunks[i];
       setActive(new Set(Array.from({ length: i + 1 }, (_, n) => n)));
-      // Each partial is spoken smoothly, but still slower than natural
-      // so the blend is audible (rate 0.8).
-      await speak(built, { rate: 0.8, pitch: 1.1 });
+      // For the very first chunk we use the phonetic sound so TTS doesn't
+      // read a single letter by its name ("see" for "c", "aye" for "a").
+      // Once there are 2+ characters, TTS can blend them normally.
+      const text = i === 0 ? sayChunk(chunks[0]) : built;
+      await speak(text, { rate: 0.92, pitch: 1.1 });
       if (abortRef.current) return cleanup();
-      await wait(260);
+      await wait(200);
     }
     if (abortRef.current) return cleanup();
 
-    await wait(350);
+    await wait(300);
 
     // ---------------------------------------------------------
-    // PHASE 3 — FULL WORD at a slower-than-natural speed for clarity.
+    // PHASE 3 — FULL WORD at natural speed
     // ---------------------------------------------------------
     setPhase("full");
     setActive(new Set(chunks.map((_, n) => n)));
-    await speak(word, { rate: 0.9, pitch: 1.1 });
+    await speak(word, { rate: 0.95, pitch: 1.1 });
     if (abortRef.current) return cleanup();
 
     await wait(250);
@@ -148,8 +155,8 @@ export default function DecodePlayer({ word, autoPlay = false, onDone }: Props) 
   }, [word]);
 
   const phaseLabel: Record<Phase, string> = {
-    idle: "Tap play to hear each sound!",
-    slow: "🐢 Say each sound s l o w l y…",
+    idle: "Tap play to sound it out!",
+    sounds: "🔤 Sound each letter!",
     cumulative: "🌊 Now blend them together!",
     full: "✨ Say the whole word!",
     done: "🎉 Great decoding!",
@@ -174,7 +181,7 @@ export default function DecodePlayer({ word, autoPlay = false, onDone }: Props) 
       <div className="mt-3 flex flex-wrap items-end justify-center gap-2 sm:gap-3">
         {chunks.map((chunk, i) => {
           const isActive = active.has(i);
-          const isSoloActive = phase === "slow" && active.size === 1 && isActive;
+          const isSoloActive = phase === "sounds" && active.size === 1 && isActive;
           const grad = CHUNK_GRADIENTS[i % CHUNK_GRADIENTS.length];
           return (
             <div

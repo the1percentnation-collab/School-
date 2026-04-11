@@ -229,11 +229,89 @@ export function phonemize(word: string): string[] {
   return chunks;
 }
 
+/**
+ * Phoneme → phonetic pronunciation hints that coax the TTS engine into
+ * producing the *sound* of a letter (the way a phonics teacher pronounces
+ * it in isolation) rather than the letter's NAME.
+ *
+ *   c  → "cuh"  (not "see")
+ *   a  → "aah"  (short a, as in "cat")
+ *   t  → "tuh"  (not "tee")
+ *   sh → "shh"  (the shush sound)
+ *   ee → "ee"   (long e)
+ *
+ * So "cat" ends up spoken as "cuh, aah, tuh" — exactly how a first-grade
+ * teacher sounds it out during reading practice.
+ */
+const PHONEME_SOUND: Record<string, string> = {
+  // Consonants (add "uh" schwa to plosives, elongate continuants)
+  b: "buh",
+  c: "cuh",
+  d: "duh",
+  f: "fff",
+  g: "guh",
+  h: "huh",
+  j: "juh",
+  k: "kuh",
+  l: "lll",
+  m: "mmm",
+  n: "nnn",
+  p: "puh",
+  q: "kwuh",
+  r: "rruh",
+  s: "sss",
+  t: "tuh",
+  v: "vvv",
+  w: "wuh",
+  x: "kss",
+  y: "yuh",
+  z: "zzz",
+
+  // Short vowels (default when the vowel is alone in a chunk)
+  a: "aah",
+  e: "eh",
+  i: "ih",
+  o: "ahh",
+  u: "uhh",
+
+  // Digraphs
+  sh: "shh",
+  ch: "chuh",
+  th: "thuh",
+  wh: "wuh",
+  ph: "fff",
+  ng: "ng",
+  ck: "kuh",
+  qu: "kwuh",
+
+  // Vowel teams (long vowel sounds)
+  ai: "ay",
+  ay: "ay",
+  ee: "eee",
+  ea: "eee",
+  oa: "oh",
+  oo: "ooo",
+  ou: "ow",
+  ow: "ow",
+  oi: "oy",
+  oy: "oy",
+  ie: "eye",
+  igh: "eye",
+};
+
+/**
+ * Returns the phonetic sounding-out string for a phoneme chunk.
+ * Falls back to the chunk itself if no mapping exists.
+ */
+export function sayChunk(chunk: string): string {
+  return PHONEME_SOUND[chunk.toLowerCase()] ?? chunk;
+}
+
 export async function soundOut(word: string): Promise<void> {
   const chunks = phonemize(word);
   for (const c of chunks) {
-    await speak(c, { rate: Math.max(0.55, defaultRate - 0.3), pitch: defaultPitch + 0.05 });
-    await new Promise((r) => setTimeout(r, 140));
+    await speak(sayChunk(c), { rate: defaultRate - 0.05, pitch: defaultPitch + 0.05 });
+    await new Promise((r) => setTimeout(r, 180));
   }
   await new Promise((r) => setTimeout(r, 220));
   await speak(word, { rate: defaultRate, pitch: defaultPitch });
