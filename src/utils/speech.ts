@@ -234,53 +234,58 @@ export function phonemize(word: string): string[] {
  * producing the *sound* of a letter (the way a phonics teacher pronounces
  * it in isolation) rather than the letter's NAME.
  *
- *   c  → "cuh"  (not "see")
- *   a  → "aah"  (short a, as in "cat")
- *   t  → "tuh"  (not "tee")
- *   sh → "shh"  (the shush sound)
- *   ee → "ee"   (long e)
+ *   c  → "cuh"   (not "see")
+ *   a  → "aah"   (short a, as in "cat")
+ *   t  → "tuh"   (not "tee")
+ *   sh → "shuh"  (the /ʃ/ sound)
+ *   ch → "chuh"  (the /tʃ/ sound)
+ *   th → "thuh"  (the /θ/ sound)
+ *   ee → "eee"   (long e)
  *
- * So "cat" ends up spoken as "cuh, aah, tuh" — exactly how a first-grade
- * teacher sounds it out during reading practice.
+ * Every consonant and digraph uses the "[sound]uh" pattern because it's
+ * the only spelling the Web Speech API reliably pronounces as a phoneme
+ * + schwa across every voice (Siri, Google, Microsoft, etc.). Doubled
+ * letters (sss, mmm, fff) sometimes get mis-read as letter names on
+ * certain voices — "[sound]uh" never does.
  */
 const PHONEME_SOUND: Record<string, string> = {
-  // Consonants (add "uh" schwa to plosives, elongate continuants)
+  // Consonants — consistent "[letter]uh" pattern
   b: "buh",
   c: "cuh",
   d: "duh",
-  f: "fff",
+  f: "fuh",
   g: "guh",
   h: "huh",
   j: "juh",
   k: "kuh",
-  l: "lll",
-  m: "mmm",
-  n: "nnn",
+  l: "luh",
+  m: "muh",
+  n: "nuh",
   p: "puh",
   q: "kwuh",
-  r: "rruh",
-  s: "sss",
+  r: "ruh",
+  s: "suh",
   t: "tuh",
-  v: "vvv",
+  v: "vuh",
   w: "wuh",
-  x: "kss",
+  x: "ksuh",
   y: "yuh",
-  z: "zzz",
+  z: "zuh",
 
-  // Short vowels (default when the vowel is alone in a chunk)
+  // Short vowels (elongated spellings nudge TTS toward the short-vowel pronunciation)
   a: "aah",
-  e: "eh",
-  i: "ih",
+  e: "ehh",
+  i: "ihh",
   o: "ahh",
   u: "uhh",
 
-  // Digraphs
-  sh: "shh",
+  // Digraphs — same "[sound]uh" pattern so they play back reliably
+  sh: "shuh",
   ch: "chuh",
   th: "thuh",
   wh: "wuh",
-  ph: "fff",
-  ng: "ng",
+  ph: "fuh",
+  ng: "nnguh",
   ck: "kuh",
   qu: "kwuh",
 
@@ -290,7 +295,7 @@ const PHONEME_SOUND: Record<string, string> = {
   ee: "eee",
   ea: "eee",
   oa: "oh",
-  oo: "ooo",
+  oo: "ooh",
   ou: "ow",
   ow: "ow",
   oi: "oy",

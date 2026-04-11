@@ -177,21 +177,34 @@ export default function DecodePlayer({ word, autoPlay = false, onDone }: Props) 
         </div>
       </div>
 
-      {/* Chunk tiles */}
+      {/* Chunk tiles — each one is tappable to preview its sound alone */}
       <div className="mt-3 flex flex-wrap items-end justify-center gap-2 sm:gap-3">
         {chunks.map((chunk, i) => {
           const isActive = active.has(i);
           const isSoloActive = phase === "sounds" && active.size === 1 && isActive;
           const grad = CHUNK_GRADIENTS[i % CHUNK_GRADIENTS.length];
           return (
-            <div
+            <button
               key={i}
+              type="button"
+              onClick={() => {
+                // Stop any running sequence and just play this one sound.
+                abortRef.current = true;
+                if (typeof window !== "undefined" && "speechSynthesis" in window) {
+                  window.speechSynthesis.cancel();
+                }
+                setActive(new Set([i]));
+                setPlaying(false);
+                setPhase("idle");
+                speak(sayChunk(chunk), { rate: 0.9, pitch: 1.12 });
+              }}
+              aria-label={`Hear the sound ${chunk}`}
+              aria-current={isActive ? "true" : undefined}
               className={`relative rounded-2xl border-2 px-4 py-3 text-4xl font-extrabold transition-all duration-300 sm:px-5 sm:py-4 sm:text-5xl ${
                 isActive
                   ? `scale-110 border-white bg-gradient-to-br ${grad} text-white shadow-kid-lg`
-                  : "border-purple-200 bg-white/80 text-purple-400"
+                  : "border-purple-200 bg-white/80 text-purple-400 hover:border-candy-purple hover:text-purple-700"
               }`}
-              aria-current={isActive ? "true" : undefined}
             >
               {chunk}
               {isSoloActive && (
@@ -202,9 +215,13 @@ export default function DecodePlayer({ word, autoPlay = false, onDone }: Props) 
                   ⬆️
                 </span>
               )}
-            </div>
+            </button>
           );
         })}
+      </div>
+
+      <div className="mt-1 text-center text-[11px] font-semibold text-purple-400">
+        Tap any tile to hear just that sound
       </div>
 
       <div className="mt-4 min-h-[24px] text-center text-sm font-semibold text-purple-700">
