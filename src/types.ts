@@ -71,6 +71,8 @@ export interface Settings {
   dyslexicFont: boolean;
   soundEffects: boolean;
   voiceRate: number;
+  /** Pinned SpeechSynthesisVoice.name, or null to auto-pick. */
+  voiceName?: string | null;
 }
 
 export type View =

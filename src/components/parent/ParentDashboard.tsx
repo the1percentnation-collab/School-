@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useStore } from "../../store/useStore";
 import BigButton from "../common/BigButton";
 import TopBar from "../common/TopBar";
+import { listFriendlyVoices, speak } from "../../utils/speech";
 
 export default function ParentDashboard() {
   const setView = useStore((s) => s.setView);
@@ -21,6 +22,25 @@ export default function ParentDashboard() {
 
   const [pin, setPin] = useState(settings.parentPin);
   const [pinMsg, setPinMsg] = useState<string | null>(null);
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+
+  // Load available voices. They may populate async on some browsers.
+  useEffect(() => {
+    setVoices(listFriendlyVoices());
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const handler = () => setVoices(listFriendlyVoices());
+    window.speechSynthesis.addEventListener("voiceschanged", handler);
+    // Retry after a short delay in case voices load after mount
+    const t = window.setTimeout(() => setVoices(listFriendlyVoices()), 600);
+    return () => {
+      window.speechSynthesis.removeEventListener("voiceschanged", handler);
+      window.clearTimeout(t);
+    };
+  }, []);
+
+  const testVoice = () => {
+    speak("Hi! Welcome to Bree the Spelling Bee! I'm your reading helper. Ready to practice?");
+  };
 
   const savePin = () => {
     if (!/^\d{4,6}$/.test(pin)) {
@@ -161,6 +181,39 @@ export default function ParentDashboard() {
                 className="flex-1"
               />
             </label>
+
+            <div className="border-t border-purple-100 pt-3">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-purple-800">Reading voice</span>
+                <BigButton color="blue" size="sm" onClick={testVoice}>
+                  🔊 Test voice
+                </BigButton>
+              </div>
+              <select
+                value={settings.voiceName ?? ""}
+                onChange={(e) =>
+                  updateSettings({ voiceName: e.target.value || null })
+                }
+                className="mt-2 w-full rounded-2xl border-2 border-purple-200 bg-white px-3 py-2 text-base"
+              >
+                <option value="">
+                  Auto — pick the best voice on this device
+                </option>
+                {voices.map((v) => (
+                  <option key={v.name} value={v.name}>
+                    {v.name}
+                    {v.localService ? "" : " (online)"} — {v.lang}
+                  </option>
+                ))}
+              </select>
+              <p className="mt-1 text-xs text-purple-500">
+                💡 Tip: On iPhone / iPad, go to Settings → Accessibility →
+                Spoken Content → Voices → English and download the{" "}
+                <b>Enhanced</b> or <b>Premium</b> version of a voice (e.g.
+                Samantha, Ava, Siri). That voice will then appear here and
+                sound dramatically more natural.
+              </p>
+            </div>
 
             <div className="border-t border-purple-100 pt-3">
               <div className="text-purple-800">Parent PIN</div>

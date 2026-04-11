@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useStore } from "./store/useStore";
+import { setVoiceDefaults } from "./utils/speech";
 import Home from "./components/Home";
 import PracticeMode from "./components/PracticeMode";
 import ReadingMode from "./components/ReadingMode";
@@ -25,11 +26,21 @@ export default function App() {
   const parentAuthed = useStore((s) => s.parentAuthed);
   const setView = useStore((s) => s.setView);
   const dyslexicFont = useStore((s) => s.settings.dyslexicFont);
+  const voiceRate = useStore((s) => s.settings.voiceRate);
+  const voiceName = useStore((s) => s.settings.voiceName);
 
   // Apply dyslexic font class to root
   useEffect(() => {
     document.body.classList.toggle("dyslexic", dyslexicFont);
   }, [dyslexicFont]);
+
+  // Push parent voice settings into the speech module whenever they change
+  useEffect(() => {
+    setVoiceDefaults({
+      rate: voiceRate,
+      voiceName: voiceName ?? null,
+    });
+  }, [voiceRate, voiceName]);
 
   // Parent views: require auth (except login)
   const needsAuth =

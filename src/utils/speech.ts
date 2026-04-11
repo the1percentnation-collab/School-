@@ -1,6 +1,48 @@
-// Web Speech API wrapper with child-friendly voice selection.
+// Web Speech API wrapper with smart voice selection + WebAudio SFX.
+//
+// Strategy for "friendly and natural":
+// 1. Score every available English voice and pick the highest-scoring one.
+//    Heavy bonus for iOS "Siri" voices, "(Enhanced)" / "(Premium)" / Neural /
+//    Wavenet / Studio variants, and known kid-friendly female voice names
+//    (Samantha, Ava, Allison, Karen, Serena, Zoe, Jenny, Aria, etc.).
+// 2. Default rate = 0.92 (slightly unhurried, easier to follow).
+// 3. Default pitch = 1.1 (warm female tone, not cartoony).
+// 4. Defaults are configurable via setVoiceDefaults so the parent's settings
+//    slider actually takes effect.
 
 let cachedVoices: SpeechSynthesisVoice[] | null = null;
+let voiceListenerAttached = false;
+
+// Runtime-configurable defaults. Updated by the app from parent settings.
+let defaultRate = 0.92;
+let defaultPitch = 1.1;
+let preferredVoiceName: string | null = null;
+
+export interface VoiceDefaults {
+  rate?: number;
+  pitch?: number;
+  /** Pass null to clear the override; pass a specific voice.name to pin it. */
+  voiceName?: string | null;
+}
+
+export function setVoiceDefaults(opts: VoiceDefaults) {
+  if (opts.rate !== undefined) defaultRate = Math.max(0.5, Math.min(2, opts.rate));
+  if (opts.pitch !== undefined) defaultPitch = Math.max(0.5, Math.min(2, opts.pitch));
+  if (opts.voiceName !== undefined) preferredVoiceName = opts.voiceName;
+}
+
+function attachVoiceListener() {
+  if (voiceListenerAttached) return;
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.addEventListener("voiceschanged", () => {
+      cachedVoices = window.speechSynthesis.getVoices();
+    });
+    voiceListenerAttached = true;
+  } catch {
+    /* ignore */
+  }
+}
 
 function loadVoices(): Promise<SpeechSynthesisVoice[]> {
   return new Promise((resolve) => {
@@ -8,6 +50,7 @@ function loadVoices(): Promise<SpeechSynthesisVoice[]> {
       resolve([]);
       return;
     }
+    attachVoiceListener();
     const existing = window.speechSynthesis.getVoices();
     if (existing && existing.length) {
       cachedVoices = existing;
@@ -21,38 +64,118 @@ function loadVoices(): Promise<SpeechSynthesisVoice[]> {
       resolve(v);
     };
     window.speechSynthesis.addEventListener("voiceschanged", handle);
-    // Fallback timeout in case voiceschanged never fires
+    // Fallback: some browsers never fire voiceschanged
     setTimeout(() => {
       const v = window.speechSynthesis.getVoices();
       if (v && v.length) {
         cachedVoices = v;
         resolve(v);
+      } else {
+        resolve([]);
       }
-    }, 800);
+    }, 1200);
   });
+}
+
+/** Score a voice for "friendly and natural" for a 1st-grader. Higher = better. */
+function scoreVoice(v: SpeechSynthesisVoice): number {
+  const name = (v.name || "").toLowerCase();
+  const lang = (v.lang || "").toLowerCase().replace("_", "-");
+
+  // Only consider English voices at all.
+  if (!lang.startsWith("en")) return -9999;
+
+  let score = 0;
+
+  // Language preference: en-US > en-GB > en-AU/CA/IE/… > other en
+  if (lang.startsWith("en-us")) score += 40;
+  else if (lang.startsWith("en-gb")) score += 15;
+  else if (/^en-(au|ca|ie|nz|za|in)/.test(lang)) score += 10;
+  else score += 5;
+
+  // Quality markers — these are the biggest wins when they're present
+  if (/\bsiri\b/.test(name)) score += 120; // iOS/macOS modern Siri voices
+  if (/\(enhanced\)|\benhanced\b/.test(name)) score += 85;
+  if (/\(premium\)|\bpremium\b/.test(name)) score += 85;
+  if (/\bneural\b|\bneural2\b/.test(name)) score += 75;
+  if (/wavenet|journey|studio|polyglot/.test(name)) score += 70;
+  if (/\bnatural\b/.test(name)) score += 55;
+
+  // Known friendly female voice names (kids engage well with these)
+  const friendly: Array<[RegExp, number]> = [
+    [/\bsamantha\b/, 55],
+    [/\bava\b/, 60],
+    [/\ballison\b/, 55],
+    [/\bkaren\b/, 50],
+    [/\bserena\b/, 50],
+    [/\bzoe\b/, 55],
+    [/\btessa\b/, 45],
+    [/\bmoira\b/, 45],
+    [/\bsusan\b/, 45],
+    [/\bvictoria\b/, 45],
+    [/\bjenny\b/, 55],
+    [/\baria\b/, 55],
+    [/\bzira\b/, 40],
+    [/\bnanny\b/, 30],
+    [/\bkate\b/, 40],
+    [/\bfiona\b/, 40],
+  ];
+  for (const [re, pts] of friendly) {
+    if (re.test(name)) {
+      score += pts;
+      break;
+    }
+  }
+
+  // Google voices
+  if (/\bgoogle\b.*\ben.*us\b.*\bfemale\b/.test(name)) score += 55;
+  if (/\bgoogle\b.*\bus\b.*english/.test(name)) score += 45;
+  if (/\bgoogle\b.*uk.*english.*female/.test(name)) score += 35;
+
+  // Microsoft voices (Edge / Windows)
+  if (/microsoft.*(jenny|aria|zira|sara|michelle)/.test(name)) score += 50;
+
+  // Slight boost for locally-installed voices (no network latency, no clipping)
+  if (v.localService) score += 10;
+
+  // Penalties for masculine defaults, novelty voices, or known robotic ones
+  if (/^alex$|^fred$|^daniel$|^tom$|^oliver$|^arthur$|^thomas$/.test(name.trim())) score -= 25;
+  if (/microsoft.*(david|mark|guy|brandon|christopher)/.test(name)) score -= 15;
+  if (/novelty|whisper|bahh|trinoids|zarvox|deranged|bells|bubbles|cellos|hysterical|princess|ralph|boing|bad news|good news/.test(name)) {
+    score -= 500; // macOS joke / novelty voices
+  }
+
+  return score;
 }
 
 function pickKidVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
   if (!voices.length) return undefined;
-  const preferredNames = [
-    "Samantha",
-    "Karen",
-    "Victoria",
-    "Google US English",
-    "Microsoft Zira",
-    "Microsoft Jenny",
-    "Microsoft Aria",
-  ];
-  for (const name of preferredNames) {
-    const m = voices.find((v) => v.name.includes(name));
-    if (m) return m;
+
+  // Explicit user preference wins if the voice still exists
+  if (preferredVoiceName) {
+    const match = voices.find((v) => v.name === preferredVoiceName);
+    if (match) return match;
   }
-  // Prefer en-US female-ish voices
-  return (
-    voices.find((v) => v.lang?.startsWith("en-US")) ||
-    voices.find((v) => v.lang?.startsWith("en")) ||
-    voices[0]
-  );
+
+  // Otherwise pick the highest-scoring English voice
+  let best: { voice: SpeechSynthesisVoice; score: number } | null = null;
+  for (const v of voices) {
+    const s = scoreVoice(v);
+    if (s <= -9000) continue;
+    if (!best || s > best.score) best = { voice: v, score: s };
+  }
+  return best?.voice;
+}
+
+/** Returns English voices sorted best-first. Useful for a parent picker. */
+export function listFriendlyVoices(): SpeechSynthesisVoice[] {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return [];
+  attachVoiceListener();
+  const v = cachedVoices ?? window.speechSynthesis.getVoices();
+  cachedVoices = v;
+  return v
+    .filter((x) => (x.lang || "").toLowerCase().startsWith("en"))
+    .sort((a, b) => scoreVoice(b) - scoreVoice(a));
 }
 
 export async function speak(
@@ -67,8 +190,8 @@ export async function speak(
       const utter = new SpeechSynthesisUtterance(text);
       const v = pickKidVoice(voices);
       if (v) utter.voice = v;
-      utter.rate = opts.rate ?? 0.95;
-      utter.pitch = opts.pitch ?? 1.15;
+      utter.rate = opts.rate ?? defaultRate;
+      utter.pitch = opts.pitch ?? defaultPitch;
       utter.volume = opts.volume ?? 1;
       utter.onend = () => resolve();
       utter.onerror = () => resolve();
@@ -109,20 +232,25 @@ export function phonemize(word: string): string[] {
 export async function soundOut(word: string): Promise<void> {
   const chunks = phonemize(word);
   for (const c of chunks) {
-    await speak(c, { rate: 0.7, pitch: 1.2 });
-    await new Promise((r) => setTimeout(r, 120));
+    await speak(c, { rate: Math.max(0.55, defaultRate - 0.3), pitch: defaultPitch + 0.05 });
+    await new Promise((r) => setTimeout(r, 140));
   }
-  await new Promise((r) => setTimeout(r, 200));
-  await speak(word, { rate: 0.9, pitch: 1.15 });
+  await new Promise((r) => setTimeout(r, 220));
+  await speak(word, { rate: defaultRate, pitch: defaultPitch });
 }
 
-// Simple tone-based success / fail feedback using WebAudio (no external files).
+// -----------------------------------------------------------------
+// WebAudio tones for success / fail feedback (no external files)
+// -----------------------------------------------------------------
 let audioCtx: AudioContext | null = null;
 function getCtx(): AudioContext | null {
   if (typeof window === "undefined") return null;
   if (!audioCtx) {
     try {
-      const W = window as unknown as { AudioContext?: typeof AudioContext; webkitAudioContext?: typeof AudioContext };
+      const W = window as unknown as {
+        AudioContext?: typeof AudioContext;
+        webkitAudioContext?: typeof AudioContext;
+      };
       const Ctx = W.AudioContext || W.webkitAudioContext;
       if (Ctx) audioCtx = new Ctx();
     } catch {
@@ -132,7 +260,13 @@ function getCtx(): AudioContext | null {
   return audioCtx;
 }
 
-function playTone(freq: number, duration = 0.2, when = 0, type: OscillatorType = "sine", gain = 0.2) {
+function playTone(
+  freq: number,
+  duration = 0.2,
+  when = 0,
+  type: OscillatorType = "sine",
+  gain = 0.2
+) {
   const ctx = getCtx();
   if (!ctx) return;
   const osc = ctx.createOscillator();
