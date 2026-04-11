@@ -26,22 +26,22 @@ export default function Home() {
   return (
     <>
       <TopBar />
-      <main className="mx-auto max-w-5xl px-4 pb-12">
-        <section className="card-kid mt-4 text-center">
-          <div className="mx-auto mb-2 inline-block animate-bounce-slow text-6xl">
+      <main className="mx-auto max-w-5xl px-3 pb-10 sm:px-4 sm:pb-12">
+        <section className="card-kid mt-3 text-center sm:mt-4">
+          <div className="mx-auto mb-1 inline-block animate-bounce-slow text-5xl sm:text-6xl">
             🌟
           </div>
-          <h1 className="text-4xl font-extrabold text-candy-purple sm:text-5xl">
+          <h1 className="text-2xl font-extrabold text-candy-purple xs:text-3xl sm:text-5xl">
             Hi! Ready to practice?
           </h1>
           <button
             onClick={sayHello}
-            className="mt-2 text-lg text-purple-500 underline underline-offset-4"
+            className="mt-1 text-base text-purple-500 underline underline-offset-4 sm:text-lg"
           >
             🔊 Say hi
           </button>
           {activeList && (
-            <p className="mt-3 text-lg text-purple-700">
+            <p className="mt-2 text-base text-purple-700 sm:text-lg">
               Today's list:{" "}
               <span className="font-bold">{activeList.label}</span>{" "}
               <span className="text-purple-500">
@@ -51,13 +51,13 @@ export default function Home() {
           )}
         </section>
 
-        <section className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-2">
+        <section className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:gap-4">
           <BigButton
             color="pink"
             size="lg"
             icon="✏️"
             onClick={() => setView("practice")}
-            className="h-36 flex-col"
+            className="aspect-square max-h-40 !flex-col"
           >
             Practice
           </BigButton>
@@ -66,7 +66,7 @@ export default function Home() {
             size="lg"
             icon="📖"
             onClick={() => setView("reading")}
-            className="h-36 flex-col"
+            className="aspect-square max-h-40 !flex-col"
           >
             Read
           </BigButton>
@@ -75,7 +75,7 @@ export default function Home() {
             size="lg"
             icon="🎮"
             onClick={() => setView("games")}
-            className="h-36 flex-col"
+            className="aspect-square max-h-40 !flex-col"
           >
             Games
           </BigButton>
@@ -84,37 +84,37 @@ export default function Home() {
             size="lg"
             icon="⭐"
             onClick={() => setView("rewards")}
-            className="h-36 flex-col"
+            className="aspect-square max-h-40 !flex-col"
           >
             My Points
           </BigButton>
         </section>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
-          <div className="card-kid text-center">
-            <div className="text-4xl">⭐</div>
-            <div className="mt-1 text-3xl font-extrabold text-candy-purple">
+        <div className="mt-4 grid grid-cols-3 gap-2 sm:mt-6 sm:gap-3">
+          <div className="card-kid !p-3 text-center sm:!p-6">
+            <div className="text-3xl sm:text-4xl">⭐</div>
+            <div className="mt-1 text-2xl font-extrabold text-candy-purple sm:text-3xl">
               {points}
             </div>
-            <div className="text-purple-600">points</div>
+            <div className="text-xs text-purple-600 sm:text-base">points</div>
           </div>
-          <div className="card-kid text-center">
-            <div className="text-4xl">🔥</div>
-            <div className="mt-1 text-3xl font-extrabold text-candy-orange">
+          <div className="card-kid !p-3 text-center sm:!p-6">
+            <div className="text-3xl sm:text-4xl">🔥</div>
+            <div className="mt-1 text-2xl font-extrabold text-candy-orange sm:text-3xl">
               {streak}
             </div>
-            <div className="text-purple-600">day streak</div>
+            <div className="text-xs text-purple-600 sm:text-base">streak</div>
           </div>
-          <div className="card-kid text-center">
-            <div className="text-4xl">📚</div>
-            <div className="mt-1 text-3xl font-extrabold text-candy-blue">
+          <div className="card-kid !p-3 text-center sm:!p-6">
+            <div className="text-3xl sm:text-4xl">📚</div>
+            <div className="mt-1 text-2xl font-extrabold text-candy-blue sm:text-3xl">
               {activeList?.words.length ?? 0}
             </div>
-            <div className="text-purple-600">words this week</div>
+            <div className="text-xs text-purple-600 sm:text-base">words</div>
           </div>
         </div>
 
-        <div className="mt-6 text-center">
+        <div className="mt-4 text-center sm:mt-6">
           <button
             onClick={() => setView("parent-login")}
             className="rounded-full bg-white/70 px-5 py-2 text-sm font-semibold text-purple-500 shadow-kid"

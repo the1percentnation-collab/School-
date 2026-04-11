@@ -217,6 +217,9 @@ export default function SpellingBee() {
             autoFocus
             autoComplete="off"
             autoCapitalize="none"
+            autoCorrect="off"
+            inputMode="text"
+            enterKeyHint="go"
             spellCheck={false}
             aria-label="Type the word"
           />

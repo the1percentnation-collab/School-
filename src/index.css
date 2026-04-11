@@ -14,16 +14,35 @@
 :root {
   font-family: "Fredoka", "Comic Sans MS", system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
+  /* Keep iOS from auto-enlarging text on orientation change */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(160deg, #fff6f9 0%, #eef6ff 50%, #f6ffef 100%);
+  color: #2b1d48;
+  /* Prevent pull-to-refresh bounce on mobile */
+  overscroll-behavior-y: contain;
 }
 
 html,
 body,
 #root {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  background: linear-gradient(160deg, #fff6f9 0%, #eef6ff 50%, #f6ffef 100%);
-  color: #2b1d48;
+  /* Dynamic viewport height handles mobile browser chrome (URL bar) collapse */
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#root {
+  /* Safe-area insets: phones with notches / home indicators */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 .dyslexic,
@@ -46,6 +65,7 @@ textarea {
          transition-transform active:translate-y-1 active:shadow-none
          focus:outline-none focus-visible:ring-4 focus-visible:ring-yellow-300;
   touch-action: manipulation;
+  min-height: 56px; /* WCAG-style 44px+ tap target, with margin */
 }
 
 .btn-kid-lg {
@@ -85,15 +105,90 @@ textarea {
   }
 }
 
-/* Input: big friendly */
+/* Input: big friendly. NOTE: font-size must stay ≥ 16px to stop iOS auto-zoom on focus. */
 .input-kid {
   @apply w-full rounded-3xl border-4 border-purple-300 bg-white px-6 py-5
-         text-3xl font-bold text-purple-900 placeholder-purple-300
+         font-bold text-purple-900 placeholder-purple-300
          focus:border-candy-purple focus:ring-4 focus:ring-purple-200
          shadow-inner text-center tracking-wider;
+  font-size: 28px; /* explicit px — keeps iOS from zooming */
+  touch-action: manipulation;
+}
+
+/* Ensure all inputs are at least 16px to prevent iOS auto-zoom on focus */
+input,
+textarea,
+select {
+  font-size: max(16px, 1rem);
 }
 
 /* No text selection on buttons */
 button {
   user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* Stop iOS from showing the grey tap flash on taps */
+a,
+button,
+[role="button"],
+label {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth scrolling that feels native on touch */
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* -----------------------------------------------------------------
+   Small-phone adjustments (≤ 380px, e.g. iPhone SE / mini)
+----------------------------------------------------------------- */
+@media (max-width: 380px) {
+  .btn-kid {
+    @apply px-4 py-3 text-lg;
+  }
+  .btn-kid-lg {
+    @apply text-xl px-5 py-4;
+  }
+  .card-kid {
+    @apply p-4;
+  }
+  .input-kid {
+    font-size: 22px;
+    padding: 1rem;
+  }
+}
+
+/* -----------------------------------------------------------------
+   Landscape on phones (short viewport): compact the Practice layout
+----------------------------------------------------------------- */
+@media (orientation: landscape) and (max-height: 500px) {
+  .card-kid {
+    @apply p-3;
+  }
+  .btn-kid-lg {
+    @apply text-xl px-5 py-3;
+  }
+  .input-kid {
+    font-size: 22px;
+    padding: 0.75rem 1rem;
+  }
+  /* Reduce top-bar padding in landscape */
+  header {
+    padding-top: 0.25rem !important;
+  }
+}
+
+/* Reduced motion: respect the user's OS setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

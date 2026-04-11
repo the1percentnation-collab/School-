@@ -108,6 +108,9 @@ export default function TraceTheWord() {
             aria-label="Trace the word"
             autoComplete="off"
             autoCapitalize="none"
+            autoCorrect="off"
+            inputMode="text"
+            enterKeyHint="done"
             spellCheck={false}
           />
           <div className="mt-4 flex justify-center gap-2">

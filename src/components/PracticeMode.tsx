@@ -214,8 +214,8 @@ export default function PracticeMode() {
     <>
       <TopBar title="Practice" onBack={() => setView("home")} />
       <Confetti show={showConfetti} />
-      <main className="mx-auto max-w-3xl px-4 pb-12">
-        <div className="mt-4 rounded-full bg-white/60 p-1 shadow-kid">
+      <main className="mx-auto max-w-3xl px-3 pb-10 sm:px-4 sm:pb-12">
+        <div className="mt-3 rounded-full bg-white/60 p-1 shadow-kid sm:mt-4">
           <div
             className="h-3 rounded-full bg-candy-green transition-all"
             style={{ width: `${progress}%` }}
@@ -226,8 +226,8 @@ export default function PracticeMode() {
           Word {index + 1} of {words.length}
         </p>
 
-        <div className="card-kid mt-4">
-          <div className="flex flex-wrap justify-center gap-3">
+        <div className="card-kid mt-3 sm:mt-4">
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
             <BigButton
               color="blue"
               icon="🔊"
@@ -247,15 +247,15 @@ export default function PracticeMode() {
           </div>
 
           {showingAnswerFor ? (
-            <div className="mt-6 text-center">
-              <div className="text-xl text-purple-700">The word is:</div>
-              <div className="mt-2 animate-pop text-7xl font-extrabold tracking-widest text-candy-purple">
+            <div className="mt-4 text-center sm:mt-6">
+              <div className="text-lg text-purple-700 sm:text-xl">The word is:</div>
+              <div className="mt-2 animate-pop text-5xl font-extrabold tracking-widest text-candy-purple xs:text-6xl sm:text-7xl">
                 {showingAnswerFor}
               </div>
             </div>
           ) : (
             <>
-              <div className="mt-6 text-center text-lg text-purple-600">
+              <div className="mt-4 text-center text-base text-purple-600 sm:mt-6 sm:text-lg">
                 Type the word:
               </div>
               <div className="mt-2">
@@ -267,7 +267,10 @@ export default function PracticeMode() {
                   onChange={(e) => setValue(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && submit()}
                   autoCapitalize="none"
+                  autoCorrect="off"
                   autoComplete="off"
+                  inputMode="text"
+                  enterKeyHint="go"
                   spellCheck={false}
                   aria-label="Type the spelling word"
                   disabled={state !== "typing"}

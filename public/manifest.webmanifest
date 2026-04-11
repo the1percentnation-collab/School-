@@ -1,0 +1,26 @@
+{
+  "name": "Spelling Stars",
+  "short_name": "Spelling",
+  "description": "A kid-friendly spelling practice dashboard with games, audio, and rewards.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff6f9",
+  "theme_color": "#a064ff",
+  "categories": ["education", "kids"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/maskable-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

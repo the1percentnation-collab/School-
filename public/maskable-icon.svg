@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6fb3" />
+      <stop offset="0.5" stop-color="#a064ff" />
+      <stop offset="1" stop-color="#4dbcff" />
+    </linearGradient>
+  </defs>
+  <!-- Full-bleed background for maskable area -->
+  <rect width="512" height="512" fill="url(#bg)" />
+  <!-- Star positioned inside safe zone (center 40% radius) -->
+  <path d="M256 160 l38 74 82 12 -60 58 14 82 -74 -38 -74 38 14 -82 -60 -58 82 -12 z"
+        fill="#ffd84d" stroke="#fff" stroke-width="8" stroke-linejoin="round" />
+</svg>
