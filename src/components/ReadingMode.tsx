@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { useStore } from "../store/useStore";
 import BigButton from "./common/BigButton";
 import TopBar from "./common/TopBar";
-import { speak, soundOut } from "../utils/speech";
+import DecodePlayer from "./common/DecodePlayer";
+import { speak } from "../utils/speech";
 import { emojiForWord, sentenceForWord } from "../utils/emoji";
 
 export default function ReadingMode() {
@@ -12,6 +13,7 @@ export default function ReadingMode() {
   );
   const words = useMemo(() => activeList?.words ?? [], [activeList]);
   const [selected, setSelected] = useState<string | null>(null);
+  const [showDecoder, setShowDecoder] = useState(false);
 
   if (!activeList || words.length === 0) {
     return (
@@ -34,6 +36,7 @@ export default function ReadingMode() {
 
   const handleCardClick = (word: string) => {
     setSelected(word);
+    setShowDecoder(false);
     speak(word);
   };
 
@@ -80,9 +83,10 @@ export default function ReadingMode() {
                 <BigButton
                   color="orange"
                   icon="🔤"
-                  onClick={() => soundOut(selected)}
+                  onClick={() => setShowDecoder((v) => !v)}
+                  aria-pressed={showDecoder}
                 >
-                  Sound it out
+                  {showDecoder ? "Hide sounds" : "Sound it out"}
                 </BigButton>
                 <BigButton
                   color="green"
@@ -92,6 +96,12 @@ export default function ReadingMode() {
                   Use in sentence
                 </BigButton>
               </div>
+
+              {showDecoder && (
+                <div className="mt-4 w-full max-w-xl">
+                  <DecodePlayer word={selected} autoPlay />
+                </div>
+              )}
             </div>
           </div>
         )}

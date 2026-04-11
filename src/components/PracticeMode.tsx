@@ -3,7 +3,8 @@ import { useStore } from "../store/useStore";
 import BigButton from "./common/BigButton";
 import TopBar from "./common/TopBar";
 import Confetti from "./common/Confetti";
-import { playOops, playSuccess, playWoohoo, soundOut, speak } from "../utils/speech";
+import DecodePlayer from "./common/DecodePlayer";
+import { playOops, playSuccess, playWoohoo, speak } from "../utils/speech";
 import { gradeAttempt, type LetterFeedback } from "../utils/grading";
 
 export default function PracticeMode() {
@@ -29,6 +30,7 @@ export default function PracticeMode() {
   const [pointsEarnedTotal, setPointsEarnedTotal] = useState(0);
   const [wordsCorrect, setWordsCorrect] = useState(0);
   const [showingAnswerFor, setShowingAnswerFor] = useState<string | null>(null);
+  const [showDecoder, setShowDecoder] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const sessionIdRef = useRef<string | null>(null);
   const startRef = useRef<number>(Date.now());
@@ -58,6 +60,7 @@ export default function PracticeMode() {
       setValue("");
       setFeedback(null);
       setMessage(null);
+      setShowDecoder(false); // reset decoder when word changes
       const t = setTimeout(() => {
         speak(word);
         setTimeout(() => inputRef.current?.focus(), 300);
@@ -243,12 +246,19 @@ export default function PracticeMode() {
             <BigButton
               color="orange"
               icon="🔤"
-              onClick={() => soundOut(word)}
+              onClick={() => setShowDecoder((v) => !v)}
               disabled={state !== "typing"}
+              aria-pressed={showDecoder}
             >
-              Sound it out
+              {showDecoder ? "Hide sounds" : "Sound it out"}
             </BigButton>
           </div>
+
+          {showDecoder && state === "typing" && (
+            <div className="mt-4">
+              <DecodePlayer word={word} autoPlay />
+            </div>
+          )}
 
           {showingAnswerFor ? (
             <div className="mt-4 text-center sm:mt-6">
